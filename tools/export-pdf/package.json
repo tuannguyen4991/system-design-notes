@@ -1,0 +1,9 @@
+{
+  "name": "export-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Export a chapter Readme (vi/en) to PDF with embedded images, for NotebookLM.",
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}
