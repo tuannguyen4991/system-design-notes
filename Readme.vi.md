@@ -11,7 +11,7 @@ Repo chỉ dịch các chương khi đến lượt học. ✅ nghĩa là chươn
 | # | Chương | Trạng thái |
 |---|---|---|
 | 1 | [Mở rộng hệ thống từ 0 lên hàng triệu người dùng](./01.%20Scaling/Readme.vi.md) | ✅ |
-| 2 | [Back-of-the-envelope Estimation](./02.%20Back%20Of%20the%20Envelope%20Estimation/) | |
+| 2 | [Ước lượng nhanh (Back-of-the-Envelope Estimation)](./02.%20Back%20Of%20the%20Envelope%20Estimation/Readme.vi.md) | ✅ |
 | 3 | [A Framework For System Design Interviews](./03.%20System%20Design%20Framework/) | |
 | 4 | [Design A Rate Limiter](./04.%20Rate%20Limiter/) | |
 | 5 | [Design Consistent Hashing](./05.%20Consistent%20Hashing/) | |
