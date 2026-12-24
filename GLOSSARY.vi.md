@@ -33,6 +33,8 @@
 | producer / publisher | bên tạo và gửi message |
 | consumer / subscriber | bên nhận và xử lý message |
 | API / endpoint | giao diện lập trình / điểm truy cập API |
+| L1 / L2 cache | bộ nhớ đệm cấp 1 / cấp 2 tích hợp trên CPU |
+| disk seek | thao tác tìm vị trí dữ liệu trên ổ đĩa |
 
 ### Mở rộng hệ thống (scaling)
 | Thuật ngữ | Giải nghĩa tiếng Việt |
@@ -46,6 +48,12 @@
 | latency | độ trễ |
 | throughput | thông lượng |
 | QPS (queries per second) | số truy vấn mỗi giây |
+| peak QPS | số truy vấn mỗi giây ở mức đỉnh tải |
+| bandwidth | băng thông |
+| SLA (Service Level Agreement) | cam kết mức chất lượng dịch vụ (thường đo bằng % thời gian sẵn sàng) |
+| downtime | thời gian hệ thống ngừng hoạt động |
+| DAU / MAU (Daily / Monthly Active Users) | số người dùng hoạt động hằng ngày / hằng tháng |
+| back-of-the-envelope estimation | ước lượng nhanh (tính nhẩm sơ bộ quy mô, tài nguyên hệ thống) |
 | bottleneck | nút thắt cổ chai |
 
 ### Database
@@ -101,6 +109,8 @@
 | performance | hiệu năng |
 | trade-off | đánh đổi |
 | requirement | yêu cầu |
+| assumption | giả định |
+| data retention | thời gian lưu giữ dữ liệu |
 | use case | trường hợp sử dụng |
 | traffic | lưu lượng truy cập (có thể giữ "traffic") |
 | user | người dùng |
