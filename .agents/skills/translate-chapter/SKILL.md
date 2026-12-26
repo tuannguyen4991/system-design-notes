@@ -27,6 +27,7 @@ Mẫu tham khảo: [01. Scaling/Readme.vi.md](../../../01.%20Scaling/Readme.vi.m
    - Cảnh báo ⚠ thì chỉ được bỏ qua nếu đó là tên riêng hoặc danh sách liệt kê, không cần dịch.
 4. **Thêm thuật ngữ mới** (nếu có) vào `GLOSSARY.vi.md`, đặt đúng nhóm.
 5. **Cập nhật mục lục** [Readme.vi.md](../../../Readme.vi.md) ở thư mục gốc: dịch tiêu đề chương, đổi link thành `.../Readme.vi.md`, đánh dấu ✅.
+5b. **Thêm prompt ôn tập** vào cuối [PROMPTS.vi.md](../../../PROMPTS.vi.md): thêm một dòng vào bảng mục lục và một mục `<a id="chNN"></a>` theo đúng mẫu các chương trước, gồm: nguồn cần tick, dòng "Đã ôn", và 5 prompt (Audio Overview, Quiz, Flashcards, Mock interview, Câu hỏi đào sâu). Prompt phải bám vào nội dung cụ thể của chương (tên thành phần, số liệu, tình huống), không viết chung chung.
 6. **Xuất PDF** cho NotebookLM (file song ngữ đã chứa bản gốc, nên chỉ cần `--lang vi`, là mặc định):
    ```bash
    node tools/export-pdf/export-pdf.mjs "NN. Tên chương"
@@ -34,6 +35,7 @@ Mẫu tham khảo: [01. Scaling/Readme.vi.md](../../../01.%20Scaling/Readme.vi.m
    - Nếu chưa có thư mục `tools/export-pdf/node_modules` thì chạy `npm install --prefix tools/export-pdf` trước (cần mạng, phải chạy ngoài sandbox).
    - Lệnh export gọi Chrome headless, mà Chrome bị sandbox chặn (SIGTRAP), nên phải chạy lệnh này ngoài sandbox.
    - File PDF được ghi ra `export/NN-ten-chuong.vi.pdf` (thư mục `export/` đã gitignore). Script sẽ báo lỗi nếu thiếu ảnh.
+   - Script tự tạo thêm `export/glossary-den-chuong-NN.vi.md` (bản glossary có số phiên bản, vì NotebookLM không ghi đè file trùng tên). Nhắc người dùng upload bản này lên NotebookLM và xóa bản glossary cũ.
 7. **Ghi chú học tập:** khi người dùng gõ "ghi chú chương N" và dán các câu sai, chỗ chưa hiểu từ NotebookLM, ghi vào `notes/NN.md`. Mỗi mục gồm: câu hỏi, câu trả lời đúng, giải thích ngắn, và tham chiếu tới heading trong `Readme.vi.md`.
 8. **Báo lại cho người dùng:** link tới file `.vi.md`, link tới file PDF, kết quả lệnh kiểm tra, các thuật ngữ mới đã thêm, và các ghi chú ND đã chèn.
 

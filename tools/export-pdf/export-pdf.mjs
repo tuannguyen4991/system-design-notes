@@ -6,6 +6,7 @@
 //   node tools/export-pdf/export-pdf.mjs "01. Scaling" --lang en    # chỉ bản gốc tiếng Anh
 //   node tools/export-pdf/export-pdf.mjs "01. Scaling" --lang both  # song ngữ + bản gốc (thường không cần)
 //   node tools/export-pdf/export-pdf.mjs --all-translated           # mọi chương đã có Readme.vi.md
+//   node tools/export-pdf/export-pdf.mjs --glossary-only            # chỉ xuất glossary có đánh số phiên bản
 //
 // Biến môi trường: CHROME_PATH (nếu Chrome không nằm ở vị trí mặc định).
 
@@ -150,8 +151,35 @@ function exportChapter(chapterArg, lang) {
   console.log(`✔ ${path.relative(ROOT, outFile)} (${kb} KB; ${imgs})`);
 }
 
+// ---- glossary ----
+// NotebookLM không ghi đè nguồn khi upload file trùng tên, nên mỗi lần export sẽ tạo một bản
+// glossary có tên kèm số chương mới nhất (vd. glossary-den-chuong-03.vi.md) để dễ phân biệt bản cũ/mới.
+function exportGlossary() {
+  const src = path.join(ROOT, 'GLOSSARY.vi.md');
+  if (!fs.existsSync(src)) return;
+  const nums = fs.readdirSync(ROOT)
+    .filter((d) => /^\d{2}\./.test(d) && fs.existsSync(path.join(ROOT, d, 'Readme.vi.md')))
+    .map((d) => d.slice(0, 2))
+    .sort();
+  const last = nums.at(-1) ?? '00';
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  for (const f of fs.readdirSync(OUT_DIR)) {
+    if (/^glossary-.*\.vi\.md$/.test(f)) fs.rmSync(path.join(OUT_DIR, f));
+  }
+  const name = `glossary-den-chuong-${last}.vi.md`;
+  const today = new Date().toISOString().slice(0, 10);
+  const body = fs.readFileSync(src, 'utf8')
+    .replace(/^(# .*\n)/, `$1\n> Phiên bản: cập nhật đến chương ${last} (${today}).\n`);
+  fs.writeFileSync(path.join(OUT_DIR, name), body);
+  console.log(`✔ export/${name} (upload bản này lên NotebookLM, xóa bản glossary cũ)`);
+}
+
 // ---- main ----
 const args = process.argv.slice(2);
+if (args.includes('--glossary-only')) {
+  exportGlossary();
+  process.exit(0);
+}
 const langIdx = args.indexOf('--lang');
 const langValueIdx = langIdx >= 0 ? langIdx + 1 : -1;
 const lang = langValueIdx >= 0 ? args[langValueIdx] : 'vi';
@@ -168,3 +196,4 @@ if (args.includes('--all-translated')) {
   if (!chapter) die('Thiếu tên thư mục chương. Ví dụ: node tools/export-pdf/export-pdf.mjs "01. Scaling"');
   exportChapter(chapter, lang);
 }
+exportGlossary();

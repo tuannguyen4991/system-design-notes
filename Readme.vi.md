@@ -4,6 +4,7 @@ Repo chỉ dịch các chương khi đến lượt học. ✅ nghĩa là chươn
 
 - Bảng thuật ngữ: [GLOSSARY.vi.md](./GLOSSARY.vi.md)
 - Hướng dẫn học cùng NotebookLM: [NOTEBOOKLM.vi.md](./NOTEBOOKLM.vi.md)
+- Prompt ôn tập cho từng chương: [PROMPTS.vi.md](./PROMPTS.vi.md)
 - Bản gốc tiếng Anh: [Readme.md](./Readme.md)
 
 ## Mục lục
@@ -12,11 +13,11 @@ Repo chỉ dịch các chương khi đến lượt học. ✅ nghĩa là chươn
 |---|---|---|
 | 1 | [Mở rộng hệ thống từ 0 lên hàng triệu người dùng](./01.%20Scaling/Readme.vi.md) | ✅ |
 | 2 | [Ước lượng nhanh (Back-of-the-Envelope Estimation)](./02.%20Back%20Of%20the%20Envelope%20Estimation/Readme.vi.md) | ✅ |
-| 3 | [A Framework For System Design Interviews](./03.%20System%20Design%20Framework/) | |
-| 4 | [Design A Rate Limiter](./04.%20Rate%20Limiter/) | |
-| 5 | [Design Consistent Hashing](./05.%20Consistent%20Hashing/) | |
-| 6 | [Design A Key-Value Store](./06.%20Key-Value%20Store/) | |
-| 7 | [Design A Unique ID Generator In Distributed Systems](./07.%20Unique-Id%20Generator/) | |
+| 3 | [Khung quy trình cho phỏng vấn system design](./03.%20System%20Design%20Framework/Readme.vi.md) | ✅ |
+| 4 | [Thiết kế rate limiter](./04.%20Rate%20Limiter/Readme.vi.md) | ✅ |
+| 5 | [Thiết kế consistent hashing](./05.%20Consistent%20Hashing/Readme.vi.md) | ✅ |
+| 6 | [Thiết kế key-value store](./06.%20Key-Value%20Store/Readme.vi.md) | ✅ |
+| 7 | [Thiết kế bộ sinh ID duy nhất trong hệ thống phân tán](./07.%20Unique-Id%20Generator/Readme.vi.md) | ✅ |
 | 8 | [Design A URL Shortener](./08.%20URL%20Shortener/) | |
 | 9 | [Design A Web Crawler](./09.%20Web%20Crawler/) | |
 | 10 | [Design A Notification System](./10.%20Notification%20System/) | |
